@@ -7,3 +7,5 @@ python-dotenv
 datasets
 langdetect
 pytest
+fastapi
+uvicorn

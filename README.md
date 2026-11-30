@@ -65,6 +65,28 @@ python -m src.rag
 python -m test.test_evaluator
 ```
 
+## 🌐 API (FastAPI)
+
+The project also includes a FastAPI interface for local use.
+
+Start the server:
+
+```bash
+uvicorn api:app --reload
+```
+
+Open http://127.0.0.1:8000/docs to try the API.
+
+`POST /ask` takes a question of 1 to 500 characters (surrounding spaces are removed) and returns a generated answer:
+
+```json
+{"question": "How many days of annual leave do I have?"}
+```
+
+Invalid input returns status `422`. If answering fails, the API returns status `502`.
+
+The API has no authentication, so do not expose it publicly.
+
 ## ⚠️ Limitations
 
 - The golden set has only 5 questions on a very small document, so the result does not show general performance.
